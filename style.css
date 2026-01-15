@@ -1,0 +1,21 @@
+body{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.search{
+    display: flex;
+    margin-top: 5%;
+    margin-bottom: 5%;
+    width: 200px;
+    height: 30px;
+    border-radius: 5px;
+}
+#res{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div>
+        <input class="search" type="text" name="search" id="search">
+    </div>
+
+    <div id="res"></div>
+
+    <script>
+        async function getData() {
+            const req = await fetch('https://rickandmortyapi.com/api/character')
+            const data = await req.json()
+            const result = document.getElementById("res")
+
+            data.results.forEach(character => {
+            const rslt = document.createElement("div")
+            const imageChar = document.createElement("div")
+            const img = document.createElement("img")
+            img.setAttribute("src", character.image)
+            img.setAttribute("alt", character.name)
+            imageChar.append(img)
+            const nameChar = document.createElement("div")
+            nameChar.textContent = character.name
+            rslt.append(imageChar, nameChar)
+            result.append(rslt)
+            });
+        }
+
+        const input = document.getElementById("search")
+        const updateDisplay = () => {
+            document.getElementById("res").textContent = input.value
+        }
+
+        input.addEventListener("keyup", updateDisplay)
+
+        getData()
+    </script>
+</body>
+
+</html>
